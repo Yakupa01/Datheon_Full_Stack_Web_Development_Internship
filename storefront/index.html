@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A demo storefront with a searchable catalog and simulated shopping cart.">
+    <title>Curated | Demo Storefront</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div class="announcement">A demo storefront &mdash; no real purchases or payments</div>
+    <header class="site-header">
+      <div class="container header-content">
+        <a class="brand" href="#top">curated<span>.</span></a>
+        <a class="header-link" href="#catalog">Explore collection</a>
+        <button type="button" class="cart-button" id="open-cart" aria-label="Open shopping bag, 0 items">Bag <span id="cart-count">0</span></button>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="container hero-content">
+          <div>
+            <p class="eyebrow">A LITTLE SOMETHING FOR EVERY DAY</p>
+            <h1>Find your next <em>favorite.</em></h1>
+            <p>Thoughtful finds, all in one place. Explore our collection and make it your own.</p>
+            <a class="button button-dark" href="#catalog">Shop the collection <span aria-hidden="true">&rarr;</span></a>
+          </div>
+          <div class="hero-art" aria-hidden="true"><div class="art-circle"></div><span>GOOD<br>THINGS<br>AHEAD<span class="art-dot">.</span></span></div>
+        </div>
+      </section>
+
+      <section class="container catalog" id="catalog">
+        <div class="catalog-heading">
+          <div><p class="eyebrow">THE COLLECTION</p><h2>Find something you love.</h2><p>Browse the collection, one good find at a time.</p></div>
+          <label class="search-label" for="product-search"><span class="sr-only">Search products</span><input id="product-search" type="search" placeholder="Search products..."></label>
+        </div>
+        <div class="filter-row">
+          <div class="filters" role="group" aria-label="Filter products by category">
+            <button type="button" class="filter is-active" data-category="all" aria-pressed="true">All</button>
+            <button type="button" class="filter" data-category="electronics" aria-pressed="false">Electronics</button>
+            <button type="button" class="filter" data-category="jewelery" aria-pressed="false">Jewelry</button>
+            <button type="button" class="filter" data-category="clothing" aria-pressed="false">Clothing</button>
+          </div>
+          <span id="product-count"></span>
+        </div>
+        <p id="store-status" class="status" role="status" aria-live="polite"></p>
+        <div id="product-grid" class="product-grid"></div>
+        <p id="empty-results" class="empty-results" hidden>No products match your search. Try another search or category.</p>
+      </section>
+    </main>
+    <footer><div class="container footer-content"><a class="brand" href="#top">curated<span>.</span></a><p>Demo products provided by <a href="https://fakestoreapi.com/" target="_blank" rel="noopener noreferrer">Fake Store API</a>.</p><span>Made for exploring.</span></div></footer>
+
+    <dialog id="cart-dialog" class="cart-dialog" aria-labelledby="cart-heading">
+      <div class="drawer-header"><div><p class="eyebrow">YOUR SELECTION</p><h2 id="cart-heading">Shopping bag</h2></div><button type="button" class="icon-button" id="close-cart" aria-label="Close shopping bag">&times;</button></div>
+      <p class="drawer-intro">Demo only &mdash; no purchases will be made.</p>
+      <p id="cart-status" class="status" role="status" aria-live="polite"></p>
+      <div id="cart-items" class="cart-items"></div>
+      <p id="empty-cart" class="empty-cart">Your bag is empty. Find something you love in the collection.</p>
+      <div class="cart-summary">
+        <div><span>Subtotal</span><strong id="subtotal">$0.00</strong></div>
+        <div><span>Estimated tax (8%)</span><strong id="tax">$0.00</strong></div>
+        <div><span>Demo shipping</span><strong id="shipping">$0.00</strong></div>
+        <div class="total-row"><span>Total</span><strong id="total">$0.00</strong></div>
+        <p>Example tax and shipping amounts in USD.</p>
+        <button type="button" class="button button-dark checkout-button" id="checkout" disabled>Review demo order <span aria-hidden="true">&rarr;</span></button>
+      </div>
+    </dialog>
+
+    <dialog id="checkout-dialog" class="checkout-dialog" aria-labelledby="checkout-heading">
+      <div class="checkout-content">
+        <button type="button" class="icon-button close-checkout" id="close-checkout" aria-label="Close checkout">&times;</button>
+        <p class="eyebrow">SIMULATED CHECKOUT</p>
+        <h2 id="checkout-heading">Review your demo order</h2>
+        <p>This is a demonstration. No payment will be collected and no products will be shipped.</p>
+        <p class="checkout-total">Demo total <strong id="checkout-total"></strong></p>
+        <p id="checkout-status" class="status" role="status" aria-live="polite"></p>
+        <button type="button" class="button button-dark checkout-button" id="confirm-order">Confirm demo order</button>
+      </div>
+    </dialog>
+
+    <dialog id="confirmation-dialog" class="checkout-dialog" aria-labelledby="confirmation-heading">
+      <div class="checkout-content">
+        <p class="eyebrow">DEMO COMPLETE</p>
+        <h2 id="confirmation-heading">Thanks for exploring.</h2>
+        <p>Your simulated order is confirmed. No payment was made and no real order was placed.</p>
+        <button type="button" class="button button-dark checkout-button" id="close-confirmation">Continue browsing</button>
+      </div>
+    </dialog>
+  </body>
+</html>

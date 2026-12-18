@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Search for current weather and a five-day forecast for cities around the world.">
+    <title>Skylight | Weather Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body data-weather="default">
+    <header class="site-header">
+      <div class="container header-content">
+        <a class="brand" href="#top"><span aria-hidden="true">&#9728;</span> skylight<span class="brand-dot">.</span></a>
+        <span class="header-note">Your daily outlook, made simple.</span>
+      </div>
+    </header>
+    <main class="container" id="top">
+      <section class="intro">
+        <p class="eyebrow">YOUR WEATHER, WHEREVER YOU ARE</p>
+        <h1>A little clarity for <span>your day.</span></h1>
+        <p>Search for a city to see current conditions and plan for the days ahead.</p>
+        <form id="search-form" class="search-form">
+          <label class="sr-only" for="city-input">City name</label>
+          <input id="city-input" type="search" placeholder="Search for a city, e.g. Cape Town" minlength="2" maxlength="100" required>
+          <button type="submit">Search <span aria-hidden="true">&rarr;</span></button>
+        </form>
+        <p class="search-hint">Search by city name, then select the matching location.</p>
+      </section>
+
+      <div id="status" class="status" role="status" aria-live="polite"></div>
+      <section id="location-section" class="location-section" aria-labelledby="location-heading" hidden>
+        <h2 id="location-heading">Choose a location</h2>
+        <p>Several places share this name. Select the one you want.</p>
+        <div id="location-list" class="location-list"></div>
+      </section>
+
+      <div id="weather-content" hidden>
+        <section class="current-card" aria-labelledby="location-name">
+          <div class="current-main">
+            <p class="eyebrow">CURRENT CONDITIONS</p>
+            <h2 id="location-name"></h2>
+            <p class="updated" id="updated"></p>
+            <div class="temperature-row">
+              <span class="weather-icon current-icon" id="current-icon" aria-hidden="true"></span>
+              <span class="temperature" id="temperature"></span>
+            </div>
+            <p class="condition" id="condition"></p>
+          </div>
+          <div class="current-summary">
+            <p class="summary-label">THE DETAILS</p>
+            <div class="metric"><span>Humidity</span><strong id="humidity"></strong></div>
+            <div class="metric"><span>Wind speed</span><strong id="wind"></strong></div>
+            <div class="metric"><span>Surface pressure</span><strong id="pressure"></strong></div>
+          </div>
+        </section>
+
+        <section class="forecast" aria-labelledby="forecast-heading">
+          <div class="section-heading">
+            <div><p class="eyebrow">A LOOK AHEAD</p><h2 id="forecast-heading">5-day forecast</h2></div>
+            <p>Daily high &amp; low temperatures</p>
+          </div>
+          <div class="forecast-grid" id="forecast-list"></div>
+        </section>
+      </div>
+      <section id="welcome" class="welcome">
+        <span class="welcome-icon" aria-hidden="true">&#9728;</span>
+        <h2>Let's find your forecast</h2>
+        <p>Enter a city above to get started.</p>
+      </section>
+    </main>
+    <footer class="container">Weather and location data by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a>. Current conditions are based on weather models.</footer>
+  </body>
+</html>

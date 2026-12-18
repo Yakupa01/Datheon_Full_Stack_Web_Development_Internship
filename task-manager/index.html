@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7fc">
+    <meta name="description" content="A simple, private task manager that saves tasks in your browser.">
+    <title>Daylist | Task Manager</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-content">
+        <a class="brand" href="#top"><span class="brand-icon" aria-hidden="true">&#10003;</span> daylist<span class="brand-dot">.</span></a>
+        <span class="header-note">A little progress every day</span>
+      </div>
+    </header>
+
+    <main class="container" id="top">
+      <section class="intro">
+        <p class="eyebrow">YOUR SPACE TO FOCUS</p>
+        <h1>Make today <span>count.</span></h1>
+        <p>A simple place to organize your tasks and celebrate your progress.</p>
+      </section>
+
+      <section class="overview" aria-label="Task overview">
+        <div class="stat"><span>Total tasks</span><strong id="total-count">0</strong></div>
+        <div class="stat"><span>To do</span><strong id="active-count">0</strong></div>
+        <div class="stat"><span>Completed</span><strong id="completed-count">0</strong></div>
+      </section>
+
+      <div class="workspace">
+        <section class="panel form-panel" aria-labelledby="form-heading">
+          <div class="panel-heading">
+            <div><p class="eyebrow">LET'S GET STARTED</p><h2 id="form-heading">Add a task</h2></div>
+            <span class="heading-icon" aria-hidden="true">+</span>
+          </div>
+          <form id="task-form">
+            <label for="task-title">Task name</label>
+            <input id="task-title" name="title" type="text" maxlength="120" placeholder="What do you need to do?" required>
+            <label for="task-category">Category</label>
+            <select id="task-category" name="category">
+              <option>Work</option>
+              <option>Personal</option>
+              <option>Study</option>
+              <option>Other</option>
+            </select>
+            <label for="task-due">Due date <span class="optional">(optional)</span></label>
+            <input id="task-due" name="due" type="date">
+            <button class="primary-button" id="submit-task" type="submit">Add task <span aria-hidden="true">+</span></button>
+            <button class="cancel-button" id="cancel-edit" type="button" hidden>Cancel editing</button>
+          </form>
+          <p class="storage-note">Your tasks are saved in this browser on this device.</p>
+        </section>
+
+        <section class="panel list-panel" aria-labelledby="list-heading">
+          <div class="panel-heading">
+            <div><p class="eyebrow">YOUR TO-DO LIST</p><h2 id="list-heading">My tasks</h2></div>
+            <span class="list-count" id="visible-count">0 tasks</span>
+          </div>
+          <div class="toolbar">
+            <div class="filters" role="group" aria-label="Filter tasks by status">
+              <button type="button" class="filter is-active" data-filter="all" aria-pressed="true">All</button>
+              <button type="button" class="filter" data-filter="active" aria-pressed="false">Active</button>
+              <button type="button" class="filter" data-filter="completed" aria-pressed="false">Completed</button>
+            </div>
+            <label class="search-label" for="task-search">
+              <span class="sr-only">Search tasks</span>
+              <input id="task-search" type="search" placeholder="Search tasks...">
+            </label>
+          </div>
+          <p id="status-message" role="status" aria-live="polite"></p>
+          <ul class="task-list" id="task-list" aria-label="Tasks"></ul>
+          <div class="empty-state" id="empty-state">
+            <span class="empty-icon" aria-hidden="true">&#10003;</span>
+            <h3>Nothing here yet</h3>
+            <p>Add a task or adjust your filters to see it here.</p>
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer class="container">A little progress adds up. <span aria-hidden="true">&#10024;</span></footer>
+  </body>
+</html>
